@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KindleHelper · KPW3 漫画助手</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="desktop-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="3"/>
+              <line x1="8" y1="6" x2="16" y2="6"/>
+              <line x1="8" y1="10" x2="16" y2="10"/>
+              <line x1="8" y1="14" x2="13" y2="14"/>
+              <line x1="10" y1="18.5" x2="14" y2="18.5"/>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <span class="brand-name">KindleHelper</span>
+            <span class="brand-tag">KPW3</span>
+          </div>
+        </div>
+
+        <button id="btnNavImport" class="btn-new-task active" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>导入新漫画</span>
+        </button>
+      </div>
+
+      <!-- Task / Library List -->
+      <div class="sidebar-section-label">
+        <span>最近任务</span>
+        <span id="jobCountBadge" class="count-pill">0</span>
+      </div>
+      <div id="jobList" class="sidebar-jobs"></div>
+
+      <!-- Bottom System Dock -->
+      <div class="sidebar-dock">
+        <button id="smtpStatusPill" class="dock-row" type="button" title="配置发件邮箱与 Kindle 收件地址">
+          <span class="dock-dot dot-warn" id="smtpDot"></span>
+          <span class="dock-text">
+            <strong id="smtpDockTitle">未配置推送邮箱</strong>
+            <small id="smtpStatusText">点击设置 QQ 邮箱与授权码</small>
+          </span>
+          <svg class="dock-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <button id="preflightPill" class="dock-row" type="button" title="查看本机启动自检详情">
+          <span class="dock-dot dot-neutral" id="preflightDot"></span>
+          <span class="dock-text">
+            <strong id="preflightPillText">环境自检中...</strong>
+            <small id="preflightDockSub">点击查看运行环境报告</small>
+          </span>
+          <svg class="dock-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <div class="dock-actions">
+          <button id="btnOpenOutputRoot" class="dock-mini-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>输出目录</span>
+          </button>
+          <button id="btnOpenSettings" class="dock-mini-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>邮箱设置</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="main-stage">
+      <!-- Critical Preflight Error Banner (Only shown if blocking error exists) -->
+      <div id="preflightAlertBanner" class="top-alert hidden">
+        <span id="preflightAlertText"></span>
+        <button id="btnBannerPreflight" class="btn btn-sm btn-ghost" type="button">查看详情</button>
+      </div>
+
+      <!-- VIEW 1: Clean Import Workspace -->
+      <section id="importView" class="view-container import-view">
+        <div class="import-hero">
+          <div class="hero-heading">
+            <h1>清洗漫画并推送到 Kindle</h1>
+            <p>拖入压缩包、PDF 或图片文件夹，自动将第 1 张图设为彩图封面，按 KPW3 分辨率打包整本兼容 EPUB。</p>
+          </div>
+
+          <!-- Minimalist Drop Zone -->
+          <div id="dropZone" class="drop-card" tabindex="0">
+            <input id="fileInput" type="file" multiple hidden />
+            <div class="drop-glyph" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="drop-main-text">将漫画文件或文件夹拖放到此处</div>
+            <div class="drop-sub-text">支持 ZIP · CBZ · RAR · 7Z · PDF · PNG / JPG / WebP，自动识别嵌套包与伪装后缀</div>
+            <div class="drop-btn-row">
+              <button id="btnPickLocalFiles" class="btn btn-secondary" type="button">选择本地文件</button>
+              <button id="btnPickLocalFolder" class="btn btn-secondary" type="button">选择本地文件夹</button>
+            </div>
+          </div>
+
+          <!-- Staged Queue Card (Appears only after files are picked/dropped) -->
+          <div id="stagedBox" class="staged-card hidden">
+            <div class="staged-head">
+              <span id="stagedSummary" class="staged-title">已选择 0 项</span>
+              <button id="btnClearStaged" class="text-btn" type="button">清空重选</button>
+            </div>
+            <ul id="stagedList" class="staged-chips"></ul>
+
+            <div class="staged-meta-grid">
+              <div class="field">
+                <label class="label" for="bookTitleInput">自定义书名（可选）</label>
+                <input id="bookTitleInput" class="input" type="text" placeholder="留空自动提取原文件名" />
+              </div>
+
+              <div id="batchModeRow" class="field hidden">
+                <label class="label">多文件处理方式</label>
+                <div class="segmented">
+                  <button type="button" class="seg-opt active" data-batch="separate">各自成书</button>
+                  <button type="button" class="seg-opt" data-batch="merge">合并为一本</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Preset Summary Bar + Collapsible Advanced Options -->
+          <div class="preset-card">
+            <div class="preset-bar">
+              <div class="preset-summary-wrap">
+                <span class="preset-label">优化预设</span>
+                <div id="presetSummaryChips" class="preset-chips"></div>
+              </div>
+              <button id="btnToggleAdvanced" class="text-btn" type="button">
+                <span id="advancedToggleText">自定义参数</span>
+                <svg id="advancedChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </div>
+
+            <div id="advancedDrawer" class="advanced-drawer hidden">
+              <div class="adv-grid">
+                <div class="field">
+                  <label class="label" for="optDevice">目标设备</label>
+                  <select id="optDevice" class="select"></select>
+                </div>
+
+                <div class="field">
+                  <label class="label">输出格式</label>
+                  <div class="segmented">
+                    <button type="button" class="seg-opt active" data-fmt="epub">兼容 EPUB</button>
+                    <button type="button" class="seg-opt" data-fmt="pdf">KPW3 瘦身 PDF</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label">翻页方向</label>
+                  <div class="segmented">
+                    <button type="button" class="seg-opt active" data-dir="rtl">日漫右开</button>
+                    <button type="button" class="seg-opt" data-dir="ltr">常规左开</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="optSplitPolicy">单本 / 分卷策略</label>
+                  <select id="optSplitPolicy" class="select">
+                    <option value="single_autofit">整本不分卷 · 智能压图直推（推荐）</option>
+                    <option value="single_keep">整本不分卷 · 固定画质（超大书用网页传）</option>
+                    <option value="split:25">按 25 MB 拆卷（仅需要时手动选）</option>
+                    <option value="split:18">按 18 MB 拆卷（Gmail 适配）</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="optSpread">双页跨页处理</label>
+                  <select id="optSpread" class="select">
+                    <option value="split">自动拆分为两页（推荐）</option>
+                    <option value="rotate">横屏旋转 90°</option>
+                    <option value="keep">保持原样</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="switches-grid">
+                <label class="switch-row">
+                  <span>16 级黑白灰度</span>
+                  <input id="optGrayscale" class="switch-input" type="checkbox" checked />
+                  <span class="switch-ui"></span>
+                </label>
+                <label class="switch-row">
+                  <span>智能切白边</span>
+                  <input id="optAutoCrop" class="switch-input" type="checkbox" checked />
+                  <span class="switch-ui"></span>
+                </label>
+                <label class="switch-row">
+                  <span>墨水屏锐化</span>
+                  <input id="optEnhance" class="switch-input" type="checkbox" checked />
+                  <span class="switch-ui"></span>
+                </label>
+                <label class="switch-row">
+                  <span>长条漫自动切页</span>
+                  <input id="optWebtoon" class="switch-input" type="checkbox" checked />
+                  <span class="switch-ui"></span>
+                </label>
+              </div>
+
+              <div class="quality-row">
+                <label class="label" for="optQuality">JPEG 压缩画质：<strong id="optQualityVal">80</strong></label>
+                <input id="optQuality" class="slider" type="range" min="55" max="95" step="5" value="80" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Submit Footer -->
+          <div class="submit-bar">
+            <label class="autosend-toggle">
+              <input id="optAutoSend" class="switch-input" type="checkbox" />
+              <span class="switch-ui"></span>
+              <span class="autosend-label">打包完成后自动推送到 Kindle</span>
+            </label>
+            <button id="btnStartJob" class="btn btn-primary btn-lg" type="button" disabled>
+              开始清洗并打包 EPUB
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Active Task Detail Workspace -->
+      <section id="detailView" class="view-container detail-view hidden">
+        <!-- Clean Sticky Header -->
+        <header class="detail-header">
+          <div class="detail-head-left">
+            <div id="detailCoverThumb" class="detail-cover-thumb">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="detail-title-group">
+              <div class="detail-title-line">
+                <h2 id="detailTitle">-</h2>
+                <span id="detailStatusBadge" class="pill">-</span>
+              </div>
+              <p id="detailStageMsg" class="detail-subtitle">-</p>
+            </div>
+          </div>
+
+          <div class="detail-head-actions">
+            <input id="coverFileInput" type="file" accept="image/*" hidden />
+            <button id="btnChangeCover" class="btn btn-ghost btn-sm hidden" type="button" title="上传自定义封面（将作为第 1 页与 Kindle 书架封面）">更换封面</button>
+            <button id="btnQuickRepack" class="btn btn-ghost btn-sm hidden" type="button" title="按最新 Kindle 合规规范重新打包 EPUB">重新打包</button>
+            <button id="btnOpenJobFolder" class="btn btn-ghost btn-sm" type="button" title="打开输出文件夹">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>目录</span>
+            </button>
+            <button id="btnOpenSendToKindle" class="btn btn-ghost btn-sm" type="button" title="打开亚马逊 Send to Kindle 网页">网页传书 ↗</button>
+            <button id="btnDeleteJob" class="btn btn-icon-danger" type="button" title="删除任务">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6"/>
+                <path d="M14 11v6"/>
+              </svg>
+            </button>
+            <button id="btnSendAll" class="btn btn-primary btn-sm hidden" type="button">一键推送到 Kindle</button>
+          </div>
+        </header>
+
+        <!-- Slim Progress Bar -->
+        <div id="progressTrack" class="progress-rail hidden">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <!-- Inline Error Box -->
+        <div id="detailErrorBox" class="inline-alert inline-alert-row alert-danger hidden">
+          <span id="detailErrorText"></span>
+          <button id="btnErrorOpenSettings" class="text-btn" type="button">检查邮箱设置</button>
+        </div>
+
+        <!-- Minimal Borderless KPI Strip -->
+        <div id="reportMetrics" class="kpi-strip hidden">
+          <div class="kpi-cell">
+            <span class="kpi-label">体积瘦身</span>
+            <div class="kpi-val-line">
+              <strong id="metricSize">-</strong>
+              <span id="metricRatio" class="kpi-delta">-</span>
+            </div>
+          </div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-cell">
+            <span class="kpi-label">页数与分卷</span>
+            <strong id="metricPages">-</strong>
+          </div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-cell">
+            <span class="kpi-label">清洗过滤</span>
+            <strong id="metricCleaned">-</strong>
+          </div>
+        </div>
+
+        <!-- Clean Tab Bar -->
+        <div id="detailTabsBar" class="tabs-bar hidden">
+          <button class="tab-btn active" type="button" data-tab="volumes">分卷与推送</button>
+          <button class="tab-btn" type="button" data-tab="pages">页面预览与删页 <span id="tabPagesCount" class="tab-badge">0</span></button>
+          <button class="tab-btn" type="button" data-tab="report">清洗明细 <span id="tabReportCount" class="tab-badge hidden">0</span></button>
+        </div>
+
+        <!-- Tab Panel 1: Volumes & Quick Preview -->
+        <div id="tabPanelVolumes" class="tab-panel">
+          <div id="volumesList" class="volumes-stack"></div>
+
+          <div id="miniPreviewSection" class="mini-preview-card hidden">
+            <div class="mini-preview-head">
+              <span>KPW3 画面瘦身效果抽样预览</span>
+              <button id="btnGoToGallery" class="text-btn" type="button">查看全部页面 / 剔除广告页 →</button>
+            </div>
+            <div id="miniPreviewStrip" class="mini-preview-strip"></div>
+          </div>
+        </div>
+
+        <!-- Tab Panel 2: Full Page Preview & Ad Removal -->
+        <div id="tabPanelPages" class="tab-panel hidden">
+          <div class="gallery-toolbar">
+            <div class="gallery-toolbar-left">
+              <input id="editBookTitle" class="input input-compact" type="text" placeholder="修改书名" />
+              <select id="editOutputFmt" class="select select-compact">
+                <option value="epub">兼容 EPUB</option>
+                <option value="pdf">瘦身 PDF</option>
+              </select>
+              <select id="editReadingDir" class="select select-compact">
+                <option value="rtl">日漫右开</option>
+                <option value="ltr">常规左开</option>
+              </select>
+              <select id="editSplitPolicy" class="select select-compact">
+                <option value="single_autofit">整本不分卷（智能压图）</option>
+                <option value="single_keep">整本不分卷（固定画质）</option>
+                <option value="split:25">按 25 MB 分卷</option>
+                <option value="split:18">按 18 MB 分卷</option>
+              </select>
+            </div>
+            <button id="btnSelectAllPages" class="text-btn" type="button">全部保留</button>
+          </div>
+
+          <div id="repackBanner" class="repack-float hidden">
+            <span id="repackHint">已修改页面或书名设置</span>
+            <button id="btnRepack" class="btn btn-primary btn-sm" type="button">秒速重新打包 EPUB</button>
+          </div>
+
+          <div id="pagesGrid" class="pages-grid"></div>
+          <div id="galleryMoreWrap" class="gallery-more hidden">
+            <button id="btnLoadMorePages" class="btn btn-secondary btn-sm" type="button">加载更多页面</button>
+          </div>
+        </div>
+
+        <!-- Tab Panel 3: Cleaning Report -->
+        <div id="tabPanelReport" class="tab-panel hidden">
+          <div id="cleanLogBox" class="report-detail-card"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Preflight Modal -->
+  <div id="preflightModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="preflightTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="preflightTitle">本机运行环境自检</h3>
+          <p id="preflightSub" class="modal-sub">正在检测...</p>
+        </div>
+        <button id="btnClosePreflight" class="icon-close" type="button" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="preflightNote" class="inline-alert alert-ok">
+          本程序为绿色免安装独立版，已内嵌完整运行引擎，<strong>无需在本机安装 Python</strong>。
+        </div>
+        <div id="preflightList" class="check-list"></div>
+      </div>
+      <div class="modal-foot">
+        <span id="preflightCheckedAt" class="modal-foot-meta"></span>
+        <div class="modal-foot-btns">
+          <button id="btnRerunPreflight" class="btn btn-secondary btn-sm" type="button">重新检测</button>
+          <button id="btnPreflightDone" class="btn btn-primary btn-sm" type="button">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="settingsTitle">QQ 邮箱与 Kindle 推送配置</h3>
+          <p class="modal-sub">无需亚马逊账号密码 · 授权码经 Windows DPAPI 本机加密保存</p>
+        </div>
+        <button id="btnCloseSettings" class="icon-close" type="button" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field">
+          <label class="label">发件邮箱服务商</label>
+          <div class="segmented" id="providerTabs">
+            <button type="button" class="seg-opt active" data-provider="qq">QQ 邮箱</button>
+            <button type="button" class="seg-opt" data-provider="163">163 邮箱</button>
+            <button type="button" class="seg-opt" data-provider="gmail">Gmail</button>
+            <button type="button" class="seg-opt" data-provider="custom">自定义</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label class="label" for="cfgSenderEmail">发件邮箱（已在 Kindle 白名单）</label>
+            <input id="cfgSenderEmail" class="input" type="email" placeholder="12345678@qq.com" />
+          </div>
+          <div class="field">
+            <label class="label" for="cfgKindleEmail">Kindle 收件邮箱</label>
+            <input id="cfgKindleEmail" class="input" type="email" placeholder="yourname@kindle.com" />
+          </div>
+        </div>
+
+        <div id="cnKindleWarn" class="inline-alert alert-warn hidden">
+          提示：你填写的是 <code>@kindle.cn</code>（允许直接发送）。若是在 <code>amazon.com</code> 注册的账号可正常尝试；如长时间收不到，可在 <code>amazon.com/mycd</code> 首选项将地区改为美国切换为 <code>@kindle.com</code>。
+        </div>
+
+        <div class="field">
+          <label class="label" for="cfgAuthCode">
+            SMTP 授权码（16 位字母，非登录密码）
+            <span id="cfgAuthHint" class="label-hint"></span>
+          </label>
+          <input id="cfgAuthCode" class="input" type="password" placeholder="留空则保持已保存的授权码不变" autocomplete="off" />
+        </div>
+
+        <details class="subtle-details">
+          <summary>高级服务器设置（默认已为 QQ 邮箱配好）</summary>
+          <div class="details-body">
+            <div class="three-col">
+              <div class="field">
+                <label class="label" for="cfgSmtpHost">SMTP 服务器</label>
+                <input id="cfgSmtpHost" class="input" type="text" value="smtp.qq.com" />
+              </div>
+              <div class="field">
+                <label class="label" for="cfgSmtpPort">端口</label>
+                <input id="cfgSmtpPort" class="input" type="number" value="465" />
+              </div>
+              <div class="field">
+                <label class="label" for="cfgInterval">多卷间隔(秒)</label>
+                <input id="cfgInterval" class="input" type="number" min="1" max="60" value="6" />
+              </div>
+            </div>
+            <label class="switch-row switch-plain">
+              <span>启用 SSL/TLS 加密连接（465 端口必开）</span>
+              <input id="cfgUseSsl" class="switch-input" type="checkbox" checked />
+              <span class="switch-ui"></span>
+            </label>
+          </div>
+        </details>
+
+        <details class="subtle-details">
+          <summary>1 分钟获取 QQ 邮箱 16 位授权码与查看 KPW3 邮箱</summary>
+          <ol class="guide-steps">
+            <li>打开网页版 QQ 邮箱 → 顶部「设置」→「账号」→ 开启「POP3/SMTP 服务」，按提示验证拿到 <strong>16 位授权码</strong>。</li>
+            <li>在 KPW3 机身点 <code>设置 → 您的账户 → 发送至 Kindle 电子邮箱</code> 查看收件地址。</li>
+            <li>保存后先点下方「测试登录」，再点「发 1 页测试书」即可验证通道。</li>
+          </ol>
+        </details>
+
+        <div id="settingsTestFeedback" class="inline-alert hidden"></div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="modal-foot-btns">
+          <button id="btnTestSmtp" class="btn btn-ghost btn-sm" type="button">测试登录</button>
+          <button id="btnTestDelivery" class="btn btn-secondary btn-sm" type="button">发 1 页测试书</button>
+        </div>
+        <button id="btnSaveSettings" class="btn btn-primary btn-sm" type="button">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPW3 Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-sheet">
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <strong id="lbTitle">第 1 页</strong>
+          <span id="lbMeta" class="lightbox-meta"></span>
+        </div>
+        <div class="lightbox-actions">
+          <button id="lbToggleInclude" class="btn btn-secondary btn-sm" type="button">剔除此页</button>
+          <button id="lbPrev" class="btn btn-ghost btn-sm" type="button">上一页</button>
+          <button id="lbNext" class="btn btn-ghost btn-sm" type="button">下一页</button>
+          <button id="lbClose" class="icon-close" type="button" aria-label="关闭">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-canvas">
+        <div class="kpw3-frame">
+          <img id="lbImage" src="" alt="页面预览" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-stack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
