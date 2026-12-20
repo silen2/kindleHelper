@@ -2,6 +2,8 @@
 
 专为 **Kindle Paperwhite 3（6 寸 1072×1448 墨水屏）** 及多款 Kindle 设备打造的本地漫画清洗、封面保护、Send-to-Kindle 合规 EPUB 3.0 / 瘦身 PDF 打包与 QQ 邮箱直推桌面应用，采用标准 **DDD 四层架构（Domain / Application / Infrastructure / Interfaces）**。
 
+> 📖 **完整使用手册**：请阅读 [**USER_MANUAL.md**](USER_MANUAL.md)（包含 QQ 邮箱授权码与亚马逊白名单配置、参数详解、封面与删页教程、网页传书指南及完整 FAQ 排障）。
+
 ## 核心能力
 
 - **杂乱文件深度清洗**：支持 `ZIP / CBZ / RAR / CBR / 7Z / CB7 / TAR / PDF / 散图 / 嵌套压缩包`；基于魔数识别伪装后缀，自动修复 GBK/Shift-JIS 中文压缩包乱码，剔除 `__MACOSX`、`Thumbs.db`、`.txt/.url` 等垃圾文件，并按中英文自然序 + 封面/封底优先级准确排页。
